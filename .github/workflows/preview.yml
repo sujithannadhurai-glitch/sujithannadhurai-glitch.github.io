@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   preview:
-    if: github.event.before == '243664f2b4164b0ced03524dd83bbd263ccc6a28' && github.run_attempt == 1 && github.actor == github.repository_owner
+    # Allow one retry after HTTP 503, only from this reviewed branch revision.
+    if: github.event.before == '214710ff4bf151379a1cdff519016109ca7ef563' && github.run_attempt == 1 && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
