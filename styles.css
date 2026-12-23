@@ -111,9 +111,12 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .pipeline-words { display: flex; justify-content: space-between; margin-top: 19px; color: var(--project-muted); font-size: 9px; letter-spacing: .1em; }
 .pipeline-visual > p { margin: 20px 0 0; color: var(--project-muted); font-size: 9px; letter-spacing: .14em; }
 .snake-project { margin-top: 24px; }
-.daily-update { margin-top: 24px; padding: clamp(26px, 5vw, 56px); border: 1px solid var(--line); border-radius: 28px; background: var(--bg); }
-.daily-update h3 { max-width: 38ch; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em; margin-bottom: 16px; }
-.daily-update p:not(.eyebrow) { max-width: 70ch; line-height: 1.65; color: var(--muted); }
+.agent-project { margin-bottom: 24px; scroll-margin-top: 12px; }
+.agent-links, .agent-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.agent-flow { justify-content: space-between; gap: 6px; margin-bottom: 20px; color: var(--project-ink); font-size: clamp(11px, 1.1vw, 14px); font-weight: 700; }
+.agent-sample { padding: clamp(22px, 3vw, 38px); border: 1px solid var(--project-line); border-radius: 16px; background: var(--project-window); box-shadow: 0 20px 45px #49352518; }
+.agent-sample h4 { margin: 0; font: 400 clamp(24px, 2.4vw, 33px)/1.15 "DM Serif Display", Georgia, serif; }
+.agent-sample p:not(.eyebrow) { margin: 15px 0 22px; color: var(--project-muted); line-height: 1.6; }
 .snake-visual { display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 4vw, 50px); overflow: hidden; background: var(--project-visual); }
 .snake-preview { width: min(100%, 340px); margin-inline: auto; padding: 14px; border: 1px solid var(--project-line); border-radius: 16px; background: var(--project-window); box-shadow: 0 25px 55px #49352520; }
 .snake-preview-top { display: flex; justify-content: space-between; gap: 12px; padding: 2px 2px 12px; color: var(--project-muted); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
