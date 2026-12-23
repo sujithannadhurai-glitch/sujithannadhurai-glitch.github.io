@@ -3,8 +3,8 @@
 From this directory with Node 24.2+ run `npm ci --ignore-scripts`, `npm test`,
 then `npm run preview`. Preview reads public RSS only. It never writes or calls AI.
 
-This test branch only includes a read-only check on the owner's initial workflow
-upload. It calls Gemini once if fresh articles exist, reports validation status
+This test branch only includes a read-only check on an explicitly selected
+workflow upload. It calls Gemini if fresh articles exist, reports validation status
 without printing the summary, and never deploys. The following instructions
 apply only after separately adding the production workflow.
 
@@ -14,7 +14,9 @@ Switch Pages to GitHub Actions and run the workflow manually with only that
 variable enabled to check the existing site, including Snake. The workflow
 packages a fixed list of public files; update that list when adding site assets.
 
-Before enabling AI, confirm Gemini 3.8 Flash is available on your free project
+Retry HTTP 500/502/503/504 after 5 and 10 seconds (three attempts maximum).
+Quota and authentication errors stop immediately without a paid fallback.
+Before enabling AI, confirm Gemini Hydrogen is available on your free project
 with Cloud Billing **not linked**. The script cannot detect billing status.
 Store `GEMINI_API_KEY` only in Actions secrets. Public article titles and
 excerpts go to Google; free-tier input and output may be reviewed.

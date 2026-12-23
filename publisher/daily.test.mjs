@@ -1,7 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { parseFeed, candidates, validate, render } from "./daily.mjs";
+import { parseFeed, candidates, validate, render, requestGemini } from "./daily.mjs";
+
+test("temporary outages back off and stop on recovery", async () => {
+  const delays = [];
+  const responses = [503, 502, 200];
+  const result = await requestGemini({}, async () => new Response('{"ok":true}', {
+    status: responses.shift()
+  }), ms => delays.push(ms));
+  assert.equal(result.ok, true);
+  assert.deepEqual(delays, [5000, 10000]);
+});
+
+test("persistent outages stop after three attempts; quota and key errors stop immediately", async () => {
+  for (const status of [503, 429, 403, 401, 400]) {
+    let calls = 0;
+    await assert.rejects(requestGemini({}, async () => {
+      calls++;
+      return new Response(null, { status });
+    }, () => {}), new RegExp(`HTTP ${status}`));
+    assert.equal(calls, status === 503 ? 3 : 1);
+  }
+});
 
 const now = Date.parse("2026-12-23T03:30:00Z");
 const evidence = "Developers can now preview changes to flows before deployment.";
